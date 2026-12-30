@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Erin's Ops Project - DCIM Demo System</title>
+<style>
+body { font-family: sans-serif; margin: 30px; background: #f4f6f8; }
+h1 { color: #333; }
+#status { color: #888; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+th { background: #409eff; color: #fff; }
+.warn { color: #d00; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Erin's Ops Project - 机房动环监控</h1>
+<p id="status">加载中...</p >
+<table>
+<thead><tr><th>设备</th><th>温度(℃)</th><th>湿度(%)</th><th>采集时间</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+<script>
+function load() {
+  fetch('/api/env')
+    .then(function(r) { return r.json(); })
+    .then(function(rows) {
+      var html = '';
+      rows.forEach(function(r) {
+        var warning = (parseFloat(r[1]) > 28 || parseFloat(r[2]) > 65) ? ' class="warn"' : '';
+        html += '<tr' + warning + '><td>' + r[0] + '</td><td>' + r[1] +
+                '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
+      });
+      document.getElementById('tbody').innerHTML = html;
+      document.getElementById('status').textContent =
+        '共 ' + rows.length + ' 条记录 · 每 3 秒自动刷新 · ' + new Date().toLocaleTimeString();
+    })
+    .catch(function(e) {
+      document.getElementById('status').textContent = '加载失败: ' + e;
+    });
+}
+load();
+setInterval(load, 3000);
+</script>
+</body>
+</html>

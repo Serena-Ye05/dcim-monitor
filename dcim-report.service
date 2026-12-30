@@ -1,0 +1,13 @@
+[Unit]
+Description=DCIM Sensor Data Reporter
+After=network.target dcim-api.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root
+ExecStart=/usr/bin/python3 /root/report.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
