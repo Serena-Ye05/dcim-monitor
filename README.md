@@ -108,3 +108,10 @@ curl http://127.0.0.1/api/env
 **解决**：注册`dcim-api.service`设为开机自启；执行`setsebool -P httpd_can_network_connect 1`永久放行 SELinux。
 
 **验证**：reboot 后不敲任何命令，浏览器仍能访问，确认 Nginx、 MariaDB、 Flask、上报脚本全部自启到位。
+## 六、 成果展示
+监控页面，数据每 3 秒自动刷新，超阈值行标红：
+![机房动环监控页面](monitor.png)
+API 返回的 JSON  数据：
+![API返回的 JSON 数据](api-response.png)
+服务运行状态：
+![dcim-api 服务运行状态](service-status.png)
